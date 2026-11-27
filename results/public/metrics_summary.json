@@ -1,0 +1,51 @@
+{
+  "dataset": {
+    "name": "MovieLens-1M",
+    "source": "GroupLens",
+    "final_test_users": 3504
+  },
+  "protocol": {
+    "name": "validation-select-then-frozen-final-v1",
+    "ground_truth_candidate_injections": 0,
+    "raw_test_file_accesses": 1,
+    "selection_split": "validation",
+    "development_note": "The frozen test artifact was inspected across engineering iterations; results are not presented as a single-shot paper benchmark."
+  },
+  "recall_final": {
+    "hot": {"recall@10": 0.043379, "recall@20": 0.065925, "recall@50": 0.122717, "ndcg@20": 0.027260},
+    "itemcf": {"recall@10": 0.071632, "recall@20": 0.124144, "recall@50": 0.245148, "ndcg@20": 0.048595},
+    "two_tower": {"recall@10": 0.113870, "recall@20": 0.184075, "recall@50": 0.318208, "ndcg@20": 0.073248},
+    "fusion": {"recall@10": 0.119007, "recall@20": 0.192066, "recall@50": 0.330479, "ndcg@20": 0.076799}
+  },
+  "ranking_validation": {
+    "deepfm": {"auc": 0.822622, "gauc": 0.816873, "logloss": 0.178753, "best_epoch": 9},
+    "din": {"auc": 0.838765, "gauc": 0.833409, "logloss": 0.186995, "best_epoch": 10},
+    "esmm": {"auc": 0.816151, "gauc": 0.811094, "logloss": 0.179594, "ctcvr_auc": 0.855983, "best_epoch": 10}
+  },
+  "ranking_final": {
+    "deepfm": {"recall@5": 0.048801, "ndcg@5": 0.029644, "recall@10": 0.089326, "ndcg@10": 0.042574},
+    "din": {"recall@5": 0.047374, "ndcg@5": 0.029461, "recall@10": 0.090183, "ndcg@10": 0.043094},
+    "esmm": {"recall@5": 0.050228, "ndcg@5": 0.031637, "recall@10": 0.090183, "ndcg@10": 0.044390},
+    "din_calibrated_blend": {"recall@5": 0.071347, "ndcg@5": 0.043258, "recall@10": 0.121290, "ndcg@10": 0.059117, "alpha": 0.1}
+  },
+  "diversity_final": {
+    "mmr_lambda": 1.0,
+    "coverage": 0.416622,
+    "ild": 0.655864,
+    "novelty": 10.075583
+  },
+  "inference_benchmark": {
+    "hardware": "NVIDIA GeForce RTX 3090; FAISS CPU indexes",
+    "rank_din": [
+      {"batch": 1, "p50_ms": 1.1957, "p95_ms": 1.3197, "throughput_per_sec": 836.30},
+      {"batch": 64, "p50_ms": 1.7366, "p95_ms": 1.7473, "throughput_per_sec": 36853.80},
+      {"batch": 512, "p50_ms": 2.2720, "p95_ms": 2.2907, "throughput_per_sec": 225351.12},
+      {"batch": 4096, "p50_ms": 3.0032, "p95_ms": 3.0421, "throughput_per_sec": 1363889.66}
+    ],
+    "faiss_batch512": {
+      "flat": {"p95_ms": 8.4150, "qps": 61381.10, "recall_vs_flat@50": 1.0},
+      "ivf100_probe10": {"p95_ms": 1.6627, "qps": 329083.96, "recall_vs_flat@50": 0.961211},
+      "hnsw32_ef64": {"p95_ms": 2.0301, "qps": 253231.11, "recall_vs_flat@50": 0.999414}
+    }
+  }
+}

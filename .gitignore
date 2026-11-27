@@ -1,0 +1,23 @@
+data/
+checkpoints/
+logs/
+artifacts/
+models/
+*.pt
+*.pth
+*.npy
+*.npz
+*.parquet
+*.pkl
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.idea/
+.vscode/
+.DS_Store
+.env
+
+# Keep only reviewed, lightweight public result artifacts.
+results/*
+!results/public/
+!results/public/**
